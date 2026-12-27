@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Historia ❤️ | Cerrando el Año Contigo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #fdf8f6;
+      --card-bg: #ffffff;
+      --primary: #d65a62;
+      --primary-dark: #b3424a;
+      --primary-soft: #fbe9eb;
+      --text-main: #2d2426;
+      --text-muted: #6e5d61;
+      --line-color: #ecc8cc;
+      --shadow: 0 10px 30px rgba(214, 90, 98, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #fdf8f6 0%, #f9eef0 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 70px;
+    }
+
+    /* Barra de progreso superior */
+    .progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(214, 90, 98, 0.12);
+      z-index: 200;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #eb838c);
+      transition: width 0.15s ease-out;
+    }
+
+    header {
+      text-align: center;
+      padding: 54px 20px 32px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      color: var(--text-main);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .stats-row {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .counter-pill {
+      background: #fff;
+      border: 1px solid var(--line-color);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 820px;
+      margin: 16px auto;
+      padding: 20px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--primary-soft), var(--primary), var(--line-color));
+      transform: translateX(-50%);
+      border-radius: 3px;
+    }
+
+    .timeline-item {
+      position: relative;
+      width: 50%;
+      padding: 16px 36px;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline-item:nth-child(odd) {
+      left: 0;
+      text-align: right;
+    }
+
+    .timeline-item:nth-child(even) {
+      left: 50%;
+      text-align: left;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      top: 32px;
+      width: 18px;
+      height: 18px;
+      background: var(--primary);
+      border: 4px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px var(--primary-soft);
+      z-index: 2;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .timeline-item.seen .timeline-dot {
+      background: #48a868;
+      box-shadow: 0 0 0 3px #e3f5e9;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-dot {
+      right: -9px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-dot {
+      left: -9px;
+    }
+
+    .timeline-item:hover .timeline-dot {
+      transform: scale(1.3);
+    }
+
+    .timeline-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(214, 90, 98, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .timeline-item:hover .timeline-card {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(214, 90, 98, 0.2);
+    }
+
+    /* Foto completa sin recortes en tarjeta */
+    .card-thumb-wrap {
+      width: 100%;
+      height: 155px;
+      background: #fdf6f7;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px;
+    }
+
+    .card-thumb {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .card-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .card-preview {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .timeline-item:hover .btn-open {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Ventana emergente */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 18, 20, 0.68);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 600px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28);
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.28s ease;
+    }
+
+    .modal-backdrop.active .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-main);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      z-index: 5;
+    }
+
+    .modal-img-wrap {
+      padding: 18px 18px 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .modal-img {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      max-height: 58vh;
+      height: auto;
+      object-fit: contain;
+      border-radius: 18px;
+      background: #fdf6f7;
+      box-shadow: 0 10px 26px rgba(214, 90, 98, 0.16);
+    }
+
+    .modal-content {
+      padding: 18px 24px 26px;
+    }
+
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .meta-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .modal-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .modal-story {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .modal-highlight {
+      background: #fdf6f7;
+      border-left: 4px solid var(--primary);
+      padding: 12px 15px;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .modal-highlight strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 3px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .modal-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #f0e4e6;
+    }
+
+    .modal-step {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .nav-btn {
+      background: none;
+      border: 1px solid var(--line-color);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 700px) {
+      .timeline::before {
+        left: 24px;
+      }
+
+      .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        padding: 14px 10px 14px 48px;
+        text-align: left !important;
+      }
+
+      .timeline-dot {
+        left: 15px !important;
+        right: auto !important;
+      }
+
+      .card-thumb-wrap {
+        height: 145px;
+      }
+
+      .modal-img {
+        max-width: 100%;
+        max-height: 48vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <header>
+    <span class="badge">Nuestra Historia ❤️</span>
+    <h1>De ser amigos a empezar un nuevo año con el amor de mi vida</h1>
+    <p>Toca cada momento para abrir la ventana con la foto, la historia de ese día y lo que significa para mí.</p>
+    <div class="stats-row">
+      <div class="counter-pill" id="daysCounter">Desde el 7 de junio juntos</div>
+      <div class="counter-pill" id="seenCounter">0 / 8 recuerdos abiertos</div>
+    </div>
+  </header>
+
+  <main class="timeline" id="timelineContainer"></main>
+
+  <div class="modal-backdrop" id="memoryModal" onclick="cerrarSiFuera(event)">
+    <div class="modal-box" id="modalBox">
+      <button class="modal-close" onclick="cerrarModal()" aria-label="Cerrar">×</button>
+      <div class="modal-img-wrap">
+        <img id="mImg" class="modal-img" src="" alt="Foto recuerdo" />
+      </div>
+      <div class="modal-content">
+        <div class="modal-meta">
+          <span class="meta-pill" id="mDate"></span>
+          <span class="meta-pill" id="mPlace"></span>
+        </div>
+        <h2 id="mTitle"></h2>
+        <p class="modal-story" id="mStory"></p>
+        <div class="modal-highlight">
+          <strong>Recuerdo especial</strong>
+          <span id="mDetail"></span>
+        </div>
+        <div class="modal-nav">
+          <button class="nav-btn" id="prevBtn" onclick="cambiarRecuerdo(-1)">← Anterior</button>
+          <span class="modal-step" id="mStep">1 / 8</span>
+          <button class="nav-btn" id="nextBtn" onclick="cambiarRecuerdo(1)">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const recuerdos = [
+      {
+        fecha: "Etapa 1 • Una de nuestras primeras fotos",
+        lugar: "Universidad",
+        titulo: "Caritas de payaso y confianza",
+        resumen: "Nuestra primera foto juntos, riéndonos sin imaginar todo lo hermoso que se venía.",
+        imagen: "4.jpg",
+        historia: "Esta fue nuestra primera foto cuando aún éramos amigos. Me encanta recordar lo que somos desde el comiezo por que era y sigue siendo tan divertido y la conexion que sentimos desde el primer segundo fue especial.",
+        datoEspecial: "La amistad que tuvimos primero fue nuestro comienzo para una gran historia de amor."
+      },
+      {
+        fecha: "Etapa 2 • Todavía amigos 🍓",
+        lugar: "Catedral de León",
+        titulo: "El día de las fresas",
+        resumen: "Ese recuerdo especial donde aún éramos amigos, pero ya se sentía algo único,bonito y real.",
+        imagen: "foto1 - copia.jpg",
+        historia: "El día de las fresas sin dudad uno de mis momentos favoritos a tu lado todo empezo con risas y ese dia ha sido inolvidable para mi quedó guardado para siempre en mi corazon. Aunque todavía éramos amigos, ya había un cariño y un amor que se notaba.",
+        datoEspecial: "🍓 Un día sencillo que se volvió inolvidable."
+      },
+      {
+        fecha: "Al comienzo del noviazgo",
+        lugar: "Prepa",
+        titulo: "Ya éramos novios",
+        resumen: "Un dia hermoso cuando te regale flores por primera vez.",
+        imagen: "7 - copia.jpeg",
+        historia: "Aun recuerdo este dia fue tan hermoso ame verte feliz con tus flores y creeme que fue mi primera vez regalando flores, para mi regalar y compartir momentos así a tu lado me hace pensar en lo bonito que es tenerte a mi lado.",
+        datoEspecial: "El inicio de una etapa que quise cuidar desde el primer día."
+      },
+      {
+        fecha: "Construyendo recuerdos",
+        lugar: "León",
+        titulo: "Lo mucho que te amo",
+        resumen: "Ver esta foto me recuerda cuánto te amo.",
+        imagen: "9.jpeg",
+        historia: "En esta foto solo pienso en lo mucho que te amo y en lo agradecido que estoy de tenerte en mi vida. Cada día me doy cuenta más de que quiero amarte, cuidarte y que seas tú por el resto de mi vida.",
+        datoEspecial: "Te amo con toda mi alma mi vida hermosa."
+      },
+      {
+        fecha: "Momentos de alegría",
+        lugar: "León",
+        titulo: "Lo que me alegra cada día",
+        resumen: "Una foto que me saca una sonrisa cada vez que la veo.",
+        imagen: "risa.jpeg",
+        historia: "Esa risa tan tuya ilumina todo dentro de mi, Siempre me ha gustado verte feliz, porque tu alegría me cambia el día por completo y me hace sentir que pase lo que pase vale la pena estar aquí y seguir disfutando de tu sonrisa y este amor inolvidable que tu me haces sentir TE AMO.",
+        datoEspecial: "Tu risa es de las cosas que más me gustan de ti y que siempre quiero cuidar."
+      },
+      {
+        lugar: "EL BASICO",
+        titulo: "Como se sentiria nuestro compromiso",
+        resumen: "El día que sellamos nuestro compromiso y decidimos amarnos toda la vida.",
+        imagen: "22.jpeg",
+        historia: "Solo nuestras manos sosteniéndose y el anillo como testigo. el ultimo dia de clases marcamos un compromiso real de elegirnos, cuidarnos y caminar juntos el resto de nuestras vidas.",
+        datoEspecial: "21 de noviembre: la fecha que cambió nuestra historia TE AMO MI AMADA ESPOSA."
+      },
+      {
+        fecha: "Última vez que nos vimos",
+        lugar: "El Básico",
+        titulo: "La última vez que nos vimos",
+        resumen: "El último abrazo antes de seguir este tramo a la distancia.",
+        imagen: "WhatsApp Image 2026-12-07 at 10.49.41 AM.jpeg",
+        historia: "Esta fue la última vez que nos vimos y me quedé con ganas de abrazarte más y de no tener que despedirme, pero me da paz a mi corazon saber que sigues ahí me duele tenerte lejos y no poder verte ,abrazarte o sostener tumano pero se siente tan bonito este amor a pesar de la distancia y vale totalmente la pena esperar por ti por que se que cuando nos volvamos a encontrar nuestra felicidad se reflejara hasta en nuetros ojos Te extraño pero TE AMO MUCHISIMO.",
+        datoEspecial: "Ya quiero que llegue el día de volver a verte y abrazarte fuerte."
+      },
+      {
+        fecha: "Cerrando el año ✨",
+        lugar: "Diciembre",
+        titulo: "Empezar el año con el amor de mi vida",
+        resumen: "Gracias por todo este tiempo a mi lado, te ves hermosa para cerrar el año.",
+        imagen: "Ultima.jpeg",
+        historia: "Te ves hermosa cada segundo y ya estamos a dias de terminar el año, gracias por todo el tiempo que llevas a mi lado y qué bonito se siente despedir este año sabiendo que empiezo el que viene con el amor de mi vida, solo que deseara tenerte a mi lado pero se que estamos bajo un mismo cielo y se que estas ahi presente en mi corazón y mis pensamientos todo el tiempo.",
+        datoEspecial: "🥂 Gracias por este año juntos y por todo lo que nos espera espero que este año se convierta en muchos mas y una vida entera juntos mi amor. ❤️"
+      }
+    ];
+
+    const inicio = new Date(2026, 5, 7);
+    const hoy = new Date();
+    const diffDias = Math.max(0, Math.floor((hoy - inicio) / (1000 * 60 * 60 * 24)));
+    document.getElementById("daysCounter").textContent =
+      `Desde el 7 de junio de 2026 • ${diffDias} días de historia ❤️`;
+
+    const container = document.getElementById("timelineContainer");
+    const modal = document.getElementById("memoryModal");
+    const modalBox = document.getElementById("modalBox");
+    const vistos = new Set();
+    let indiceActual = 0;
+
+    const placeholderSVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+      <svg xmlns='http://www.w3.org/2000/svg' width='600' height='360' viewBox='0 0 600 360'>
+        <rect width='600' height='360' fill='#fbe9eb'/>
+        <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='20' fill='#d65a62' font-weight='bold'>Revisa que la foto esté en la misma carpeta</text>
+      </svg>
+    `);
+
+    function renderTimeline() {
+      container.innerHTML = recuerdos.map((item, index) => `
+        <article class="timeline-item" id="item-${index}" onclick="abrirModal(${index})">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="card-thumb-wrap">
+              <img class="card-thumb" src="${encodeURI(item.imagen)}" onerror="this.src='${placeholderSVG}'" alt="${item.titulo}">
+            </div>
+            ${item.fecha ? `<span class="card-date">${item.fecha}</span>` : ""}
+            <h3 class="card-title">${item.titulo}</h3>
+            <p class="card-preview">${item.resumen}</p>
+            <span class="btn-open">Abrir recuerdo ✨</span>
+          </div>
+        </article>
+      `).join("");
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll(".timeline-item").forEach((el) => observer.observe(el));
+    }
+
+    function abrirModal(index) {
+      indiceActual = index;
+      const item = recuerdos[index];
+
+      vistos.add(index);
+      document.getElementById(`item-${index}`)?.classList.add("seen");
+      document.getElementById("seenCounter").textContent =
+        `${vistos.size} / ${recuerdos.length} recuerdos abiertos`;
+
+      const imgEl = document.getElementById("mImg");
+      imgEl.onerror = () => { imgEl.src = placeholderSVG; };
+      imgEl.src = encodeURI(item.imagen);
+
+      const dateEl = document.getElementById("mDate");
+      if (item.fecha) {
+        dateEl.textContent = item.fecha;
+        dateEl.style.display = "";
+      } else {
+        dateEl.textContent = "";
+        dateEl.style.display = "none";
+      }
+
+      document.getElementById("mPlace").textContent = "📍 " + item.lugar;
+      document.getElementById("mTitle").textContent = item.titulo;
+      document.getElementById("mStory").textContent = item.historia;
+      document.getElementById("mDetail").textContent = item.datoEspecial;
+      document.getElementById("mStep").textContent = `${index + 1} / ${recuerdos.length}`;
+
+      document.getElementById("prevBtn").disabled = index === 0;
+      document.getElementById("nextBtn").disabled = index === recuerdos.length - 1;
+
+      modalBox.scrollTop = 0;
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function cerrarModal() {
+      modal.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    function cerrarSiFuera(e) {
+      if (e.target === modal) cerrarModal();
+    }
+
+    function cambiarRecuerdo(direccion) {
+      const nuevoIndice = indiceActual + direccion;
+      if (nuevoIndice >= 0 && nuevoIndice < recuerdos.length) {
+        abrirModal(nuevoIndice);
+      }
+    }
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    });
+
+    // Navegación táctil (swipe) dentro del modal en celular
+    let touchStartX = 0;
+    modalBox.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    modalBox.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 50) {
+        cambiarRecuerdo(diff < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+      if (!modal.classList.contains("active")) return;
+      if (e.key === "Escape") cerrarModal();
+      if (e.key === "ArrowLeft") cambiarRecuerdo(-1);
+      if (e.key === "ArrowRight") cambiarRecuerdo(1);
+    });
+
+    renderTimeline();
+  </script>
+</body>
+</html>
+```[cite: 9, 10, 11]
